@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filipino Cookbook Client — Bangilan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;900&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Filipino Cookbook Client</h1>
+  <p class="subtitle">A driver application for a peer-built Filipino recipe API</p>
+  <p class="acknowledgment">
+    Data sourced from the Filipino Cookbook API by John Vhinson Fontanos —
+    <a href="https://github.com/vhinsonj/filipino-cookbook-api-fontanos" target="_blank">view repository</a>
+  </p>
+</header>
+
+<main>
+  <div class="controls">
+    <div class="token-row">
+      <label for="tokenInput" class="token-label">Access token</label>
+      <input type="text" id="tokenInput" class="token-input" placeholder="Paste your Bearer token here (ask the API developer for access)">
+      <button class="btn-secondary" id="applyTokenBtn">Apply Token</button>
+      <button class="btn-primary" id="addFoodBtn">+ Add Food</button>
+    </div>
+    <p class="token-note" id="tokenStatus">Note: this app does not decide your role — the API itself checks your token and enforces access on every request.</p>
+
+    <div class="search-row">
+      <input type="text" id="searchInput" placeholder="Search for a dish, e.g. adobo...">
+    </div>
+    <div class="tabs" id="categoryTabs">
+      <button class="tab active" data-category="all">All</button>
+      <!-- category tabs injected here by JS -->
+    </div>
+  </div>
+
+  <p id="status">Loading recipes...</p>
+  <div class="grid" id="foodGrid"></div>
+
+  <section class="rate-limit-panel">
+    <h4>Rate Limit Test</h4>
+    <p class="panel-note">Sends rapid <code>GET /api/foods</code> requests to demonstrate the API's rate limiter (limit: 60 requests / 60 seconds).</p>
+    <button class="btn-secondary" id="rateLimitBtn">Run Rate Limit Test (65 requests)</button>
+    <p id="rateLimitStatus"></p>
+  </section>
+</main>
+
+<footer>
+  Built for DMMMSU BSIT-4A — Filipino Cookbook API Github Final Activity — Client app by Athena Bangilan
+</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalContent">
+    <button class="modal-close" id="modalClose">&times;</button>
+    <span class="category-label" id="modalCategory"></span>
+    <h2 id="modalName"></h2>
+    <p class="origin" id="modalOrigin"></p>
+    <h4>Ingredients</h4>
+    <div class="ingredient-tags" id="modalIngredients"></div>
+    <h4>Instructions</h4>
+    <p class="instructions" id="modalInstructions"></p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="addFoodOverlay">
+  <div class="modal" id="addFoodModal">
+    <button class="modal-close" id="addFoodClose">&times;</button>
+    <span class="category-label">New Entry</span>
+    <h2>Add a Food</h2>
+    <form id="addFoodForm">
+      <div class="form-group">
+        <label for="foodNameInput">Food name</label>
+        <input type="text" id="foodNameInput" required>
+      </div>
+      <div class="form-group">
+        <label for="categorySelect">Category</label>
+        <select id="categorySelect" required></select>
+      </div>
+      <div class="form-group">
+        <label for="originSelect">Origin</label>
+        <select id="originSelect" required></select>
+      </div>
+      <div class="form-group">
+        <label for="instructionsInput">Instructions</label>
+        <textarea id="instructionsInput" rows="3" required></textarea>
+      </div>
+      <div class="form-group">
+        <label>Ingredients</label>
+        <div class="ingredient-checklist" id="ingredientChecklist"></div>
+      </div>
+      <button type="submit" class="btn-primary" id="addFoodSubmit">Add Food</button>
+      <p id="addFoodStatus"></p>
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
